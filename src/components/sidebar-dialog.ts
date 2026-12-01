@@ -882,7 +882,19 @@ export class SidebarConfigDialog extends BaseEditor {
           #sidebar-preview {
             max-width: none !important;
             width: 100%;
-            min-height: 600px;
+            /* Fix: sticky 600px preview covered the viewport on phones and swallowed touch scroll */
+            position: relative !important;
+            top: auto !important;
+            min-height: 0 !important;
+            max-height: 50vh !important;
+            overflow: auto !important;
+            touch-action: pan-y;
+          }
+          /* Fix: avoid nested scroll container; let the dialog content scroll */
+          sidebar-dialog-panels,
+          :host([fullscreen]) sidebar-dialog-panels {
+            max-height: none !important;
+            overflow-y: visible !important;
           }
         }
 
